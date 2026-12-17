@@ -1,5 +1,15 @@
 # Push Parameters (Revit 2025)
 
+**[⬇ Download installer (v1.0.0)](https://github.com/arthurpankov2/PushParameters/releases/latest/download/PushParameters-Setup-v1.0.0.exe)** · [All releases](https://github.com/arthurpankov2/PushParameters/releases)
+
+1. Download and run `PushParameters-Setup-v1.0.0.exe`. It installs for your Windows user only, so you don't need admin rights or .NET.
+2. Click **Install**. To remove it later, run the installer again and choose **Uninstall** (or **Repair** to reinstall).
+3. Restart Revit 2025 and choose **Always Load** when asked. The button is on **AWP > Conduit Tools > Push**.
+
+> The installer isn't code-signed, so Windows SmartScreen may warn you: click **More info > Run anyway**.
+> This repo is private, so you need to be signed in to GitHub to download it.
+> Each release also has a `.sha256` file you can use to check the download.
+
 Ribbon: **AWP** tab > **Conduit Tools** panel > **Push** (tooltip "Push Parameters").
 
 ## What it does
@@ -27,6 +37,8 @@ If the selection isn't exactly one conduit, the add-in shows: `select a paramete
   - `PushCommand.cs`: the Push command.
   - `Logic/`: the run-walk and parameter-matching rules. They don't depend on Revit, so they can be tested without it.
 - `tests/PushParameters.Tests/`: logic tests. Run with `dotnet run --project tests/PushParameters.Tests`.
+- `installer/PushParameters.Setup/`: the per-user setup .exe (WinForms window with Install/Repair, Uninstall and Close).
+- `build-installer.ps1`: builds the installer.
 - `PushParameters.addin`: the manifest. AddInId `e8fbec74-c257-45b0-932a-cdb437ea7d55` (stable, don't change it).
 
 ## Build
@@ -34,6 +46,15 @@ If the selection isn't exactly one conduit, the add-in shows: `select a paramete
 dotnet build src/PushParameters -c Release
 ```
 Requires the .NET 10 SDK. Output goes to `src/PushParameters/bin/Release/net10.0-windows/PushParameters.dll`.
+
+### Build the installer
+```
+powershell -ExecutionPolicy Bypass -File build-installer.ps1
+```
+This builds the add-in, then publishes `installer/PushParameters.Setup` as one self-contained win-x64 file, `dist/PushParameters-Setup-v<version>.exe`. The add-in DLL and manifest are embedded inside it. The script also writes a `.sha256` file next to it.
+- The version comes from `<Version>` in `installer/PushParameters.Setup/PushParameters.Setup.csproj`. Keep it equal to the version in `src/PushParameters/PushParameters.csproj`.
+- `dist/` is git-ignored. Publish the .exe and .sha256 as GitHub Release assets, for example: `gh release create v1.0.0 dist/* --title "Push Parameters v1.0.0"`.
+- Hidden test options: `--target-dir <folder>` installs to a different folder instead of the real add-in folder. `--install` and `--uninstall` run without the window (exit code 0 means OK).
 
 ## Install (current Windows user, Revit 2025 only)
 ```

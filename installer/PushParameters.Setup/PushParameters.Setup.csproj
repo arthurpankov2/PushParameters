@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Per-user installer for the Push Parameters Revit 2025 add-in.
+    Build with ..\..\build-installer.ps1 (it builds the add-in first, then publishes this
+    project as one self-contained win-x64 .exe that embeds the add-in files).
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>PushParameters.Setup</AssemblyName>
+    <RootNamespace>PushParameters.Setup</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>Push Parameters Setup</Product>
+    <Company>AWP</Company>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <AddInBuildDir>$(MSBuildThisFileDirectory)..\..\src\PushParameters\bin\Release\net10.0-windows\</AddInBuildDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="$(AddInBuildDir)PushParameters.dll" LogicalName="payload.PushParameters.dll" />
+    <EmbeddedResource Include="$(AddInBuildDir)PushParameters.deps.json" LogicalName="payload.PushParameters.deps.json" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)..\..\PushParameters.addin" LogicalName="payload.PushParameters.addin" />
+  </ItemGroup>
+  <Target Name="CheckAddInBuilt" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('$(AddInBuildDir)PushParameters.dll')"
+           Text="Add-in not built. Run: dotnet build src/PushParameters -c Release (or use build-installer.ps1)." />
+  </Target>
+</Project>
