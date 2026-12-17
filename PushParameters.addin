@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>Push Parameters</Name>
+    <Assembly>PushParameters\PushParameters.dll</Assembly>
+    <AddInId>e8fbec74-c257-45b0-932a-cdb437ea7d55</AddInId>
+    <FullClassName>PushParameters.App</FullClassName>
+    <VendorId>AWP</VendorId>
+    <VendorDescription>AWP team tools</VendorDescription>
+  </AddIn>
+</RevitAddIns>

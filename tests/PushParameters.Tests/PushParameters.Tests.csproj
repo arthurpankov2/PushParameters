@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Revit-free logic only, linked from the add-in source -->
+    <Compile Include="..\..\src\PushParameters\Logic\*.cs" Link="Logic\%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
